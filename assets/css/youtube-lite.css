@@ -75,8 +75,8 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background: rgba(255, 0, 0, 0.8);
-    color: #ffffff;
+    background: rgba(220, 220, 220, 0.9);
+    color: #111;
     padding: 10px 20px;
     border-radius: 3px;
 
@@ -88,7 +88,7 @@
 
     /* Optionnel : Effet "Néon/LED" */
     text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-    border: 1px solid rgba(255, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
 
     pointer-events: none;
     z-index: 10;

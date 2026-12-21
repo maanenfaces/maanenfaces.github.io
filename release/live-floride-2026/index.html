@@ -1,0 +1,336 @@
+---
+layout: landing
+title: Maanen Faces — Live au Floride (12 Juin 2026)
+description: Vidéo live de Maanen Faces au Floride à Nantes (12 juin 2026).
+show_navbar: true
+show_footer: true
+---
+
+<style>
+  #qrow-modal::backdrop {
+    background: rgba(0, 0, 0, 0.78);
+  }
+  #qrow-modal {
+    width: min(720px, 94vw);
+    height: min(82vh, 680px);
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    background: #121212;
+    color: #fff;
+    margin: auto;
+  }
+  .qrow-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    gap: 0.75rem;
+  }
+  .qrow-modal-frame {
+    width: 100%;
+    height: calc(100% - 52px);
+    border: 0;
+    display: block;
+    background: #121212;
+  }
+
+  /* Bouton d'alerte sous le countdown sur la vidéo */
+  .youtube-lite {
+    position: relative;
+  }
+  .youtube-lite-notify-btn {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    transform: translateX(-50%);
+    z-index: 5;
+    max-width: calc(100% - 2rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    background-color: rgba(0, 0, 0, 0.8);
+    font-size: 2em;
+    white-space: normal;
+    text-align: center;
+  }
+  .youtube-lite-notify-btn:hover {
+    color: inherit;
+    background-color: rgba(0, 0, 0, 0.9) !important;
+  }
+  .youtube-lite-countdown {
+    background: none !important;
+    border: 0px !important;
+    color: #fff !important;
+    font-size: 3.4em !important;
+    top: 20% !important;
+  }
+  .youtube-lite-title {
+    display: none !important;
+  }
+  /* Smartphone */
+  @media (max-width: 1024px) {
+    .youtube-lite-countdown {
+      font-size: 1.5rem !important;
+      white-space: nowrap;
+    }
+
+    .youtube-lite-notify-btn {
+      font-size: 1rem !important;
+      width: auto;
+      padding: 0.6rem 0.75rem !important;
+      white-space: nowrap;
+    }
+  }
+</style>
+
+<div class="container-fluid blacked-bg min-vh-100 d-flex flex-column justify-content-center py-4">
+  <div class="row justify-content-center">
+    {% for item in site.data.videos_live2026 %}
+      <div class="col-12 col-xl-10 mb-3">
+        <div class="border border-custom">
+          <div class="auto-resize-yt-iframe">
+
+            {% if item.release_date_preview_img_url %}
+              {% assign preview_url = item.release_date_preview_img_url %}
+            {% elsif item.preview_img_url %}
+              {% assign preview_url = item.preview_img_url %}
+            {% else %}
+              {% capture preview_url %}https://img.youtube.com/vi/{{ item.yt_video_id }}/maxresdefault.jpg{% endcapture %}
+            {% endif %}
+
+            <div
+              class="youtube-lite"
+              data-preview-img-url="{{ preview_url }}"
+              data-yt-video-id="{{ item.yt_video_id }}"
+              data-start-at-in-seconds="{{ item.start_at_in_seconds | default: 0 }}"
+              data-title="{{ item.title | default: '' }}"
+              data-release-date="{{ item.release_date }}"
+            ></div>
+
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="text-center pt-2">
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a
+        href="https://www.youtube.com/@maanenfaces"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-outline-light px-4"
+      >
+        <i class="bi bi-youtube me-2"></i>YOUTUBE
+      </a>
+      <a
+        href="https://www.instagram.com/maanenfaces/"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-outline-light px-4"
+      >
+        <i class="bi bi-instagram me-2"></i>INSTAGRAM
+      </a>
+      <a
+        href="https://fb.me/e/a7AiPoRPU"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-outline-light px-4"
+      >
+        <i class="bi bi-facebook me-2"></i>FACEBOOK
+      </a>
+    </div>
+  </div>
+</div>
+
+<dialog id="qrow-modal" aria-labelledby="qrow-modal-title">
+  <div class="qrow-modal-header">
+    <span id="qrow-modal-title" class="fw-semibold small text-uppercase">Inscription - Maanen Faces</span>
+    <div class="d-flex align-items-center gap-2">
+      <a
+        href="https://qrow.io/event/maanenfaces-20270120-n12tgxjd-web/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-sm btn-outline-light"
+      >
+        Ouvrir dans un onglet
+      </a>
+      <button
+        type="button"
+        id="close-qrow-modal"
+        class="btn btn-sm btn-light"
+        aria-label="Fermer la fenêtre"
+      >
+        ✕
+      </button>
+    </div>
+  </div>
+  <iframe
+    id="qrow-iframe"
+    data-src="https://qrow.io/event/maanenfaces-20270120-n12tgxjd-web/"
+    title="Inscription Maanen Faces"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    class="qrow-modal-frame"
+  ></iframe>
+</dialog>
+
+<link rel="stylesheet" href="/assets/css/youtube-lite.css" />
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const lang = "{{ site.lang | default: 'fr' }}".toLowerCase().startsWith("en") ? "en" : "fr";
+
+    const i18n = {
+      fr: {
+        altFallback: "Aperçu vidéo YouTube",
+        notifyBtn: "ME PRÉVENIR",
+        dayUnit: "J",
+        loading: "Chargement de la vidéo...",
+        unmute: "🔊 Activer le son"
+      },
+      en: {
+        altFallback: "YouTube preview image",
+        notifyBtn: "NOTIFY ME",
+        dayUnit: "D",
+        loading: "Loading video...",
+        unmute: "🔊 Unmute"
+      }
+    };
+
+    const t = i18n[lang];
+
+    // --- Modale Qrow.io ---
+    const qrowDialog = document.getElementById("qrow-modal");
+    const qrowIframe = document.getElementById("qrow-iframe");
+    const closeQrowBtn = document.getElementById("close-qrow-modal");
+
+    function openQrowModal() {
+      if (!qrowDialog || !qrowIframe) return;
+      if (!qrowIframe.getAttribute("src")) {
+        qrowIframe.setAttribute("src", qrowIframe.dataset.src);
+      }
+      if (typeof qrowDialog.showModal === "function") {
+        qrowDialog.showModal();
+      } else {
+        window.open(qrowIframe.dataset.src, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    closeQrowBtn?.addEventListener("click", () => qrowDialog.close());
+
+    qrowDialog?.addEventListener("click", (e) => {
+      if (e.target === qrowDialog) qrowDialog.close();
+    });
+
+    // --- YouTube Lite + Countdown ---
+    const ytLite = document.querySelectorAll(".youtube-lite");
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    function parseReleaseDateUTC(dateStr) {
+      if (!dateStr) return null;
+      const parts = dateStr.split("-");
+      if (parts.length < 5) return null;
+      return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], parts[3], parts[4]));
+    }
+
+    ytLite.forEach((el) => {
+      const { previewImgUrl, startAtInSeconds: startAt = 0, title = "", ytVideoId: videoId, releaseDate: releaseDateStr } = el.dataset;
+      const releaseDate = parseReleaseDateUTC(releaseDateStr);
+      let isLocked = false;
+
+      const img = document.createElement("img");
+      img.className = "img-fluid object-fit-fill";
+      img.src = previewImgUrl;
+      img.alt = title || t.altFallback;
+      img.loading = "lazy";
+
+      const titleEl = document.createElement("div");
+      titleEl.className = "youtube-lite-title";
+      titleEl.textContent = title;
+
+      el.replaceChildren(img, titleEl);
+
+      if (releaseDate && releaseDate > new Date()) {
+        isLocked = true;
+        el.classList.add("video-locked");
+
+        const overlay = document.createElement("div");
+        overlay.className = "youtube-lite-countdown";
+        el.appendChild(overlay);
+
+        const notifyBtn = document.createElement("button");
+        notifyBtn.type = "button";
+        notifyBtn.className = "btn btn-outline-light btn-lg px-4 py-3 youtube-lite-notify-btn";
+        notifyBtn.textContent = t.notifyBtn;
+        notifyBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openQrowModal();
+        });
+        el.appendChild(notifyBtn);
+
+        const updateTimer = () => {
+          const diff = releaseDate - new Date();
+          if (diff <= 0) {
+            isLocked = false;
+            el.classList.remove("video-locked");
+            overlay.remove();
+            notifyBtn.remove();
+            clearInterval(timer);
+            return;
+          }
+          const d = Math.floor(diff / 86400000);
+          const h = Math.floor((diff % 86400000) / 3600000);
+          const m = Math.floor((diff % 3600000) / 60000);
+          const s = Math.floor((diff % 60000) / 1000);
+          const pad = (n) => String(n).padStart(2, "0");
+          overlay.textContent = d > 0
+            ? `${pad(d)}${t.dayUnit} - ${pad(h)}:${pad(m)}:${pad(s)}`
+            : `${pad(h)}:${pad(m)}:${pad(s)}`;
+        };
+
+        const timer = setInterval(updateTimer, 1000);
+        updateTimer();
+      }
+
+      el.addEventListener("click", () => {
+        if (isLocked) return;
+
+        const isMute = isMobile ? 1 : 0;
+
+        const loadText = document.createElement("div");
+        loadText.className = "youtube-lite-loadtext";
+        loadText.textContent = t.loading;
+        el.replaceChildren(loadText);
+
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=${isMute}&playsinline=1&start=${startAt}&enablejsapi=1`;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        iframe.style.cssText = "width:100%;height:100%;border:0;";
+
+        iframe.onload = () => {
+          loadText.remove();
+          if (isMute) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn btn-light youtube-lite-unmute-btn";
+            btn.textContent = t.unmute;
+            btn.onclick = (e) => {
+              e.stopPropagation();
+              iframe.contentWindow?.postMessage('{"event":"command","func":"unMute","args":""}', "*");
+              btn.remove();
+            };
+            el.appendChild(btn);
+          }
+        };
+
+        el.appendChild(iframe);
+        el.classList.add("loaded");
+      });
+    });
+  });
+</script>

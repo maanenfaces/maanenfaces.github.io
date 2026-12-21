@@ -125,7 +125,16 @@
   </head>
 
   <body id="main" class="text-light bg-black">
+
+    {% if page.show_navbar %}
+      {% include default_navbar.html %}
+    {% endif %}
+
     {{ content }}
+
+    {% if page.show_footer %}
+      {% include default_footer.html %}
+    {% endif %}
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5/dist/js/bootstrap.bundle.min.js"></script>
 
