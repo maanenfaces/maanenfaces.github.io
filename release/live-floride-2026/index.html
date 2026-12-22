@@ -69,15 +69,22 @@ show_footer: true
   .youtube-lite-title {
     display: none !important;
   }
-  /* Smartphone */
+
+  /* Smartphone / tablette */
   @media (max-width: 1024px) {
+    .live-page-wrap {
+      padding-top: 4rem !important; /* ~32px sous la navbar */
+    }
+
     .youtube-lite-countdown {
       font-size: 1.5rem !important;
+      top: 18% !important;
       white-space: nowrap;
     }
 
     .youtube-lite-notify-btn {
       font-size: 1rem !important;
+      top: 35%;
       width: auto;
       padding: 0.6rem 0.75rem !important;
       white-space: nowrap;
@@ -85,7 +92,7 @@ show_footer: true
   }
 </style>
 
-<div class="container-fluid blacked-bg min-vh-100 d-flex flex-column justify-content-center py-4">
+<div class="container-fluid blacked-bg live-page-wrap pt-2 pt-md-4 pb-3">
   <div class="row justify-content-center">
     {% for item in site.data.videos_live2026 %}
       <div class="col-12 col-xl-10 mb-3">
@@ -115,13 +122,13 @@ show_footer: true
     {% endfor %}
   </div>
 
-  <div class="text-center pt-2">
-    <div class="d-flex flex-wrap justify-content-center gap-3">
+  <div class="text-center pt-1 pb-2">
+    <div class="d-flex flex-wrap justify-content-center gap-2 gap-sm-3">
       <a
         href="https://www.youtube.com/@maanenfaces"
         target="_blank"
         rel="noopener"
-        class="btn btn-outline-light px-4"
+        class="btn btn-outline-light px-3 px-sm-4"
       >
         <i class="bi bi-youtube me-2"></i>YOUTUBE
       </a>
@@ -129,7 +136,7 @@ show_footer: true
         href="https://www.instagram.com/maanenfaces/"
         target="_blank"
         rel="noopener"
-        class="btn btn-outline-light px-4"
+        class="btn btn-outline-light px-3 px-sm-4"
       >
         <i class="bi bi-instagram me-2"></i>INSTAGRAM
       </a>
@@ -137,7 +144,7 @@ show_footer: true
         href="https://fb.me/e/a7AiPoRPU"
         target="_blank"
         rel="noopener"
-        class="btn btn-outline-light px-4"
+        class="btn btn-outline-light px-3 px-sm-4"
       >
         <i class="bi bi-facebook me-2"></i>FACEBOOK
       </a>
@@ -147,7 +154,7 @@ show_footer: true
 
 <dialog id="qrow-modal" aria-labelledby="qrow-modal-title">
   <div class="qrow-modal-header">
-    <span id="qrow-modal-title" class="fw-semibold small text-uppercase">Inscription - Maanen Faces</span>
+    <span id="qrow-modal-title" class="fw-semibold small text-uppercase">Inscription</span>
     <div class="d-flex align-items-center gap-2">
       <a
         href="https://qrow.io/event/maanenfaces-20270120-n12tgxjd-web/"
@@ -155,7 +162,7 @@ show_footer: true
         rel="noopener noreferrer"
         class="btn btn-sm btn-outline-light"
       >
-        Ouvrir dans un onglet
+        ↗
       </a>
       <button
         type="button"
