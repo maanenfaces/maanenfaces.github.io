@@ -10,24 +10,41 @@ og_image: /assets/img/maanenfaces_live_floride_2026_video_preview.png
 <style>
   #qrow-modal::backdrop {
     background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
+
   #qrow-modal {
-    width: min(720px, 94vw);
-    height: min(82vh, 680px);
+    width: min(960px, 94vw);
+    height: min(76vh, 820px);
+    min-height: 540px;
     padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow:
+      0 24px 80px rgba(0, 0, 0, 0.8),
+      0 0 0 1px rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
     background: #121212;
     color: #fff;
     margin: auto;
   }
+
+  @media (max-width: 767.98px) {
+    #qrow-modal {
+      width: 96vw;
+      height: 88dvh;
+      min-height: 0;
+    }
+  }
+
   .qrow-modal-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.65rem 1rem;
+    padding: 0.55rem 0.9rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-    gap: 0.75rem;
+    gap: 0.65rem;
+    font-size: 0.8em !important;
   }
   .qrow-modal-frame {
     width: 100%;
@@ -155,7 +172,7 @@ og_image: /assets/img/maanenfaces_live_floride_2026_video_preview.png
 
 <dialog id="qrow-modal" aria-labelledby="qrow-modal-title">
   <div class="qrow-modal-header">
-    <span id="qrow-modal-title" class="fw-semibold small text-uppercase">Inscription</span>
+    <span id="qrow-modal-title" class="fw-semibold text-small text-uppercase">Inscription</span>
     <div class="d-flex align-items-center gap-2">
       <a
         href="https://qrow.io/event/maanenfaces-20270120-n12tgxjd-web/"
